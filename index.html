@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <span class="header__title">Life Dashboard</span>
+    <button id="theme-toggle" class="btn btn--icon" aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <main class="dashboard">
+    <!-- Left Column -->
+    <section class="column column--left">
+      <!-- Greeting Widget -->
+      <div class="card" id="greeting-widget">
+        <div id="clock" class="clock"></div>
+        <div id="date-display" class="date"></div>
+        <div id="greeting" class="greeting"></div>
+      </div>
+
+      <!-- Focus Timer -->
+      <div class="card" id="focus-timer">
+        <h2 class="card__title">Focus Timer</h2>
+        <div id="timer-display" class="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="timer-start" class="btn btn--primary">Start</button>
+          <button id="timer-stop"  class="btn btn--secondary">Stop</button>
+          <button id="timer-reset" class="btn btn--secondary">Reset</button>
+        </div>
+        <div class="timer-config">
+          <input id="timer-input" type="number" min="1" placeholder="Duration (min)" class="input">
+          <button id="timer-save"  class="btn btn--small">Set</button>
+        </div>
+        <p id="timer-error" class="error-msg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Right Column -->
+    <section class="column column--right">
+      <!-- To-Do List -->
+      <div class="card" id="todo-section">
+        <h2 class="card__title">To-Do List</h2>
+        <div class="task-input-row">
+          <input id="task-input" type="text" placeholder="New task..." class="input input--grow">
+          <button id="task-add" class="btn btn--primary">Add</button>
+        </div>
+        <p id="task-error" class="error-msg" aria-live="polite"></p>
+        <div class="sort-row">
+          <label for="sort-select" class="label--small">Sort:</label>
+          <select id="sort-select" class="select">
+            <option value="none">Default</option>
+            <option value="alpha">A–Z</option>
+            <option value="status">By Status</option>
+          </select>
+        </div>
+        <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="card" id="quick-links-section">
+        <h2 class="card__title">Quick Links</h2>
+        <div class="link-input-row">
+          <input id="link-label" type="text" placeholder="Label" class="input">
+          <input id="link-url"   type="url"  placeholder="https://..." class="input">
+          <button id="link-add"  class="btn btn--primary">Add</button>
+        </div>
+        <p id="link-error" class="error-msg" aria-live="polite"></p>
+        <ul id="link-list" class="link-list" aria-label="Quick links list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
